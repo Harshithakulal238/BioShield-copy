@@ -1,0 +1,212 @@
+{
+  "Acacia_dealbata": {
+    "common_name": "Silver Wattle",
+    "description": "Fast-growing tree forming dense stands and suppressing native growth.",
+    "habitat": "Forest edges, hilly regions.",
+    "removal_methods": [
+      "Cut stump treatment with systemic herbicide",
+      "Regular monitoring for resprouts"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Acacia_dealbata_flowers.jpg"
+  },
+  "Acacia_mearnsii": {
+    "common_name": "Black Wattle",
+    "description": "Invasive tree altering soil chemistry and displacing native flora.",
+    "habitat": "Grasslands, forest margins, hills.",
+    "removal_methods": [
+      "Cut and herbicide application",
+      "Controlled burning"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Acacia_mearnsii_flowers.jpg"
+  },
+  "Ageratina_adenophora": {
+    "common_name": "Crofton Weed",
+    "description": "Perennial shrub spreading rapidly and toxic to livestock.",
+    "habitat": "Hillsides, forest edges.",
+    "removal_methods": [
+      "Manual uprooting",
+      "Biological control using gall-fly"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Ageratina_adenophora.jpg"
+  },
+  "Ageratum_conyzoides": {
+    "common_name": "Billygoat Weed",
+    "description": "Allelopathic herb that reduces crop yields.",
+    "habitat": "Fields, roadsides.",
+    "removal_methods": [
+      "Hand weeding",
+      "2,4-D or glyphosate"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Ageratum_conyzoides.jpg"
+  },
+  "Alternanthera_philoxeroides": {
+    "common_name": "Alligator Weed",
+    "description": "Aquatic/terrestrial weed forming dense mats.",
+    "habitat": "Wetlands, canals.",
+    "removal_methods": [
+      "Complete uprooting",
+      "Glyphosate spray"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Alternanthera_philoxeroides01.jpg"
+  },
+  "Amaranthus_spinosus": {
+    "common_name": "Spiny Amaranth",
+    "description": "Weed with sharp spines interfering with cultivation.",
+    "habitat": "Fields, wastelands.",
+    "removal_methods": [
+      "Manual removal",
+      "Mulching"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Amaranthus_spinosus_plant.jpg"
+  },
+  "Amaranthus_viridis": {
+    "common_name": "Green Amaranth",
+    "description": "Fast-growing weed competing with crops.",
+    "habitat": "Gardens, fields.",
+    "removal_methods": [
+      "Hand weeding",
+      "Pre-emergence herbicide"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Amaranthus_viridis1.jpg"
+  },
+  "Argemone_mexicana": {
+    "common_name": "Mexican Poppy",
+    "description": "Toxic invasive herb with bright yellow flowers.",
+    "habitat": "Roadsides, wastelands.",
+    "removal_methods": [
+      "Weed before seed set",
+      "Crop rotation"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Argemone_mexicana_flowers.jpg"
+  },
+  "Biancaea_decapetala": {
+    "common_name": "Mysore Thorn",
+    "description": "Large thorny climber smothering vegetation.",
+    "habitat": "Forests, scrublands.",
+    "removal_methods": [
+      "Cut and treat stumps",
+      "Burn and monitor regrowth"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Biancaea_decapetala.jpg"
+  },
+  "Bidens_pilosa": {
+    "common_name": "Blackjack",
+    "description": "Weed with barbed seeds that cling to clothing.",
+    "habitat": "Roadsides, fields.",
+    "removal_methods": [
+      "Uproot early",
+      "Cover cropping"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Bidens_pilosa_flower.jpg"
+  },
+  "Caesalpinia_decapetala": {
+    "common_name": "Mysore Thorn",
+    "description": "Aggressive thorny shrub/climber.",
+    "habitat": "Forest margins.",
+    "removal_methods": [
+      "Cut stems",
+      "Apply herbicide"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Caesalpinia_decapetala1.jpg"
+  },
+  "Calotropis_procera": {
+    "common_name": "Apple of Sodom",
+    "description": "Woody shrub toxic to animals; invades drylands.",
+    "habitat": "Dry wastelands.",
+    "removal_methods": [
+      "Uprooting including roots",
+      "Cut and herbicide"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Calotropis_procera.jpg"
+  },
+  "Cassia_occidentalis": {
+    "common_name": "Coffee Senna",
+    "description": "Toxic shrub invading pastures.",
+    "habitat": "Wastelands, fields.",
+    "removal_methods": [
+      "Manual removal",
+      "Systemic herbicide"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Senna_occidentalis_flower.jpg"
+  },
+  "Clidemia_hirta": {
+    "common_name": "Koster’s Curse",
+    "description": "Shrub forming dense shade and outcompeting natives.",
+    "habitat": "Humid forests.",
+    "removal_methods": [
+      "Hand pulling",
+      "Biocontrol using fungal pathogens"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Clidemia_hirta.jpg"
+  },
+  "Croton_bonplandianus": {
+    "common_name": "Ban Tulsi",
+    "description": "Aromatic weed competing with crops.",
+    "habitat": "Roadsides, fields.",
+    "removal_methods": [
+      "Manual weeding",
+      "Pre-emergence herbicide"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Croton_bonplandianus.jpg"
+  },
+  "Datura_stramonium": {
+    "common_name": "Jimsonweed",
+    "description": "Highly toxic herb with spiny capsules.",
+    "habitat": "Fields, roadsides.",
+    "removal_methods": [
+      "Uproot before seed set",
+      "Avoid seed spread"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Datura_stramonium_flower.jpg"
+  },
+  "Eupatorium_adenophorum": {
+    "common_name": "Crofton Weed (Synonym of Ageratina adenophora)",
+    "description": "Perennial, spreads aggressively in hills.",
+    "habitat": "Forests, hillsides.",
+    "removal_methods": [
+      "Manual weeding",
+      "Biocontrol"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Ageratina_adenophora.jpg"
+  },
+  "Ipomoea_carnea": {
+    "common_name": "Bush Morning Glory",
+    "description": "Fast-growing toxic shrub.",
+    "habitat": "Wetlands, canals.",
+    "removal_methods": [
+      "Cut and uproot",
+      "Herbicide application"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Ipomoea_carnea_flower.jpg"
+  },
+  "Lantana_camara": {
+    "common_name": "Lantana",
+    "description": "One of the world's worst invasive shrubs.",
+    "habitat": "Forests, grasslands.",
+    "removal_methods": [
+      "Lantana uprooting method (LUM)",
+      "Cut rootstock"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Lantana_camara_flowers.jpg"
+  },
+  "Leucaena_leucocephala": {
+    "common_name": "Subabul",
+    "description": "Invasive tree forming dense stands.",
+    "habitat": "Wastelands, roadsides.",
+    "removal_methods": [
+      "Cut stump treatment",
+      "Seedling removal"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Leucaena_leucocephala_pods_and_flowers.jpg"
+  },
+  "Sphagneticola_trilobata": {
+    "common_name": "Singapore Daisy",
+    "description": "Creeping herb forming thick mats.",
+    "habitat": "Gardens, fields, moist areas.",
+    "removal_methods": [
+      "Complete removal of runners",
+      "Mulching"
+    ],
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Sphagneticola_trilobata.jpg"
+  }
+}

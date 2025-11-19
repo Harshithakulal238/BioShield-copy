@@ -1,0 +1,45 @@
+BioShield/
+│
+├── backend/                                 # Flask backend
+│   ├── app.py                               # Main Flask server
+│   ├──                   
+│   ├── invasive_plants.json                    # Info (scientific name, control methods, etc.)
+│   ├── reqirements.txt                   # Flask dependencies
+│   └── model -classes.txt, invasives_final_model2 # Your trained EfficientNet model
+│   |--- uploads
+├── frontend/                                # React frontend
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── favicon.ico
+│   │   └── manifest.json
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.js
+│   │   │   ├── Navbar.css
+│   │   │   ├── Footer.js
+│   │   │   └── Footer.css
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Home.js
+│   │   │   ├── Home.css
+│   │   │   ├── Upload.js
+│   │   │   ├── Upload.css
+│   │   │   ├── Awareness.js
+│   │   │   ├── Awareness.css
+│   │   │   ├── Report.js
+│   │   │   └── Report.css
+│   │   │
+│   │   ├── App.js                          # Routing for all pages
+│   │   ├── App.css
+│   │   ├── index.js                        # Entry point (ReactDOM.render)
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   ├── README.md
+│   ├── PROJECT_SUMMARY.md
+│   ├── QUICK_START.md
+│   └── STRUCTURE.md
+│
+├── README.md                                # Main project overview
+└── run_all.sh / run_all.bat                 # (optional helper script to run both servers)
