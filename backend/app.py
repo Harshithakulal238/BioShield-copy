@@ -158,6 +158,26 @@ def analyze_image(file):
         # Preprocess and run inference
         image_array = preprocess_image(file)
         species, confidence = run_inference(image_array)
+
+        THRESHOLD = 0.55
+        if confidence < THRESHOLD:
+            # Save the uploaded file for auditing
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            original_filename = secure_filename(file.filename)
+            name, ext = os.path.splitext(original_filename)
+            filename = f"{timestamp}_{name}{ext}"
+            filepath = os.path.join(UPLOAD_FOLDER, filename)
+            file.stream.seek(0)
+            file.save(filepath)
+
+            return jsonify({
+                "species": "Unknown / Not Invasive",
+                "confidence": round(confidence, 4),
+                "is_invasive": False,
+                "status": "Not Invasive",
+                "recommendation": "This plant does not match any invasive species in the BioShield database."
+            }), 200
+
         is_invasive = is_invasive_species(species)
         status = "Invasive" if is_invasive else "Not Invasive"
         recommendation = generate_recommendation(species, confidence, is_invasive)
@@ -228,6 +248,119 @@ def get_species_info_endpoint(species_name):
         return jsonify({
             "error": f"Information not found for species: {species_name_decoded}"
         }), 404
+
+@app.route("/api/ibp-news", methods=["GET"])
+def get_ibp_news():
+    import re
+    import requests
+
+    IBP_URL = "https://indiabiodiversity.org/api/news/list"
+
+    def clean_text(text):
+        if not isinstance(text, str):
+            return ""
+        # Remove basic HTML tags if present
+        text = re.sub(r"<[^>]*>", "", text)
+        return text.strip()
+
+    def get_first(item, keys, default=""):
+        for k in keys:
+            if isinstance(item, dict) and k in item and item[k]:
+                return item[k]
+        return default
+
+    try:
+        headers = {
+            "User-Agent": "BioShieldInvasivePlants/1.0 (+https://example.com)",
+            "Accept": "application/json",
+        }
+        resp = requests.get(IBP_URL, headers=headers, timeout=10)
+
+        if resp.status_code != 200:
+            print(f"[IBP] Non-200 status from IBP: {resp.status_code}")
+            return (
+                jsonify(
+                    {
+                        "error": "Failed to fetch news from India Biodiversity Portal.",
+                        "status_code": resp.status_code,
+                    }
+                ),
+                500,
+            )
+
+        try:
+            raw_data = resp.json()
+        except Exception as e:
+            print(f"[IBP] Failed to parse JSON from IBP: {e}")
+            return (
+                jsonify(
+                    {
+                        "error": "Invalid JSON received from India Biodiversity Portal.",
+                    }
+                ),
+                500,
+            )
+
+        items = []
+        # IBP may wrap list in different keys; handle flexibly
+        if isinstance(raw_data, list):
+            items = raw_data
+        elif isinstance(raw_data, dict):
+            for key in ["news", "newsList", "list", "results", "data", "content"]:
+                if isinstance(raw_data.get(key), list):
+                    items = raw_data[key]
+                    break
+
+        if not isinstance(items, list):
+            print("[IBP] No list of news items found in IBP response.")
+            items = []
+
+        cleaned = []
+        for idx, item in enumerate(items[:10]):
+            if not isinstance(item, dict):
+                continue
+
+            title = clean_text(
+                get_first(item, ["title", "name", "headline"], "Untitled Article")
+            )
+            url = get_first(item, ["url", "link", "sourceUrl", "pageUrl"], "")
+            description = clean_text(
+                get_first(item, ["description", "summary", "content", "body"], "")
+            )
+            author = clean_text(
+                get_first(item, ["author", "createdBy", "user", "userName"], "Unknown")
+            )
+            date = clean_text(
+                get_first(
+                    item,
+                    ["date", "createdOn", "created_at", "createdAt", "publishDate"],
+                    "",
+                )
+            )
+
+            cleaned.append(
+                {
+                    "title": title,
+                    "url": url,
+                    "description": description,
+                    "author": author,
+                    "date": date,
+                }
+            )
+
+        return jsonify({"news": cleaned}), 200
+
+    except Exception as e:
+        print(f"[IBP] Unexpected error while fetching news: {e}")
+        return (
+            jsonify(
+                {
+                    "error": "Unable to load news from India Biodiversity Portal.",
+                    "details": str(e),
+                }
+            ),
+            500,
+        )
 
 if __name__ == "__main__":
     # Run on all interfaces, port 5000
