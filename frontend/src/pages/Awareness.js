@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Awareness.css';
 
 // Plant images - Using placeholder.co for reliable image hosting
@@ -6,7 +6,112 @@ const waterHyacinthImg = ' https://cdn.mos.cms.futurecdn.net/amP5Y28YZC2pPUdgvhD
 const lantanaImg = 'https://www.housedigest.com/img/gallery/how-to-successfully-grow-and-take-care-of-lantana-plants/intro-1651584009.jpg';
 const partheniumImg = 'https://bs.plantnet.org/image/o/f5f5b5277f13324455804aa2cfc3c3a0ba10d4a8';
 
+// Helper function to generate inferred region based on content
+const inferRegion = (title, content) => {
+  const text = (title + ' ' + (content || '')).toLowerCase();
+  if (text.includes('kerala') || text.includes('western ghats')) return 'Western Ghats region';
+  if (text.includes('himalaya') || text.includes('north')) return 'Himalayan region';
+  if (text.includes('northeast') || text.includes('assam')) return 'Northeast India';
+  if (text.includes('deccan') || text.includes('karnataka') || text.includes('maharashtra')) return 'Deccan Plateau';
+  if (text.includes('tamil nadu') || text.includes('south')) return 'Southern India';
+  return 'Likely found in Western Ghats region';
+};
+
+// Helper function to generate impact statement based on species/content
+const generateImpactStatement = (title, content) => {
+  const text = (title + ' ' + (content || '')).toLowerCase();
+  if (text.includes('lantana') || text.includes('camara')) {
+    return 'This species forms dense thickets that displace native understory vegetation and disrupt pollinator networks.';
+  }
+  if (text.includes('water') || text.includes('hyacinth') || text.includes('aquatic')) {
+    return 'This species blocks waterways, reduces oxygen levels, and hinders aquatic biodiversity.';
+  }
+  if (text.includes('parthenium') || text.includes('weed')) {
+    return 'This species suppresses native vegetation through allelopathic effects and causes severe allergies.';
+  }
+  return 'This invasive species reduces native biodiversity, disrupts ecosystem balance, and can negatively impact local flora and fauna.';
+};
+
+// Helper function to extract summary from content
+const extractSummary = (content, maxLength = 150) => {
+  if (!content) return 'No description available.';
+  // Remove HTML tags if present
+  const text = content.replace(/<[^>]*>/g, '').trim();
+  if (text.length <= maxLength) return text;
+  return text.substring(0, maxLength) + '...';
+};
+
 const Awareness = () => {
+  const [newsArticles, setNewsArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchIBPNews = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Try fetching through backend proxy first (avoids CORS)
+        const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+        let response;
+        let data;
+        
+        try {
+          // Try backend proxy first
+          response = await fetch(`${API_BASE_URL}/api/ibp-news`);
+          if (response.ok) {
+            data = await response.json();
+          } else {
+            throw new Error('Backend proxy failed');
+          }
+        } catch (proxyError) {
+          // Fallback: try direct API call (may fail due to CORS)
+          console.log('Backend proxy unavailable, trying direct API...');
+          response = await fetch('https://indiabiodiversity.org/api/news/list', {
+            mode: 'cors',
+            headers: {
+              'Accept': 'application/json',
+            }
+          });
+          
+          if (!response.ok) {
+            throw new Error(`API returned ${response.status}`);
+          }
+          data = await response.json();
+        }
+        
+        // Process the data - IBP API structure may vary, so we handle it safely
+        let articles = [];
+        if (Array.isArray(data)) {
+          articles = data;
+        } else if (data.data && Array.isArray(data.data)) {
+          articles = data.data;
+        } else if (data.results && Array.isArray(data.results)) {
+          articles = data.results;
+        } else if (data.news && Array.isArray(data.news)) {
+          articles = data.news;
+        }
+        
+        if (articles.length === 0) {
+          throw new Error('No articles found in API response');
+        }
+        
+        // Limit to first 9 articles for display
+        setNewsArticles(articles.slice(0, 9));
+        setError(null);
+      } catch (err) {
+        console.error('Error fetching IBP news:', err);
+        setError(`Unable to load news articles. ${err.message || 'Please ensure the backend is running and try again.'}`);
+        setNewsArticles([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchIBPNews();
+  }, []);
+
   return (
     <div className="awareness-page">
       <div className="awareness-container">
@@ -183,6 +288,74 @@ const Awareness = () => {
                 <span>Data Collection</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="awareness-section">
+          <div className="section-header">
+            <div className="section-icon">📰</div>
+            <h2>Latest Biodiversity News from India</h2>
+          </div>
+          <div className="section-content">
+            {loading && (
+              <div className="news-loading">
+                <div className="loading-spinner"></div>
+                <p>Loading latest biodiversity news...</p>
+              </div>
+            )}
+            
+            {error && (
+              <div className="news-error">
+                <p>{error}</p>
+              </div>
+            )}
+            
+            {!loading && !error && newsArticles.length === 0 && (
+              <div className="news-empty">
+                <p>No news articles available at the moment.</p>
+              </div>
+            )}
+            
+            {!loading && !error && newsArticles.length > 0 && (
+              <div className="news-grid">
+                {newsArticles.map((article, index) => {
+                  const title = article.title || article.name || 'Untitled Article';
+                  const content = article.description || article.content || article.summary || '';
+                  const region = article.region || article.location || article.place || inferRegion(title, content);
+                  const impact = article.impact || generateImpactStatement(title, content);
+                  const summary = extractSummary(content);
+                  const articleUrl = article.url || article.link || `https://indiabiodiversity.org/news/${article.id || index}`;
+                  
+                  return (
+                    <div key={article.id || index} className="news-card">
+                      <div className="news-card-header">
+                        <h3 className="news-title">{title}</h3>
+                        <span className="news-region">📍 {region}</span>
+                      </div>
+                      
+                      <div className="news-body">
+                        <p className="news-summary">{summary}</p>
+                        
+                        <div className="news-impact">
+                          <strong>Impact:</strong> {impact}
+                        </div>
+                      </div>
+                      
+                      <div className="news-card-footer">
+                        <a 
+                          href={articleUrl} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="news-read-more"
+                        >
+                          Read More →
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </section>
 

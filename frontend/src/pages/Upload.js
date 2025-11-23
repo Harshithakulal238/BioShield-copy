@@ -41,8 +41,8 @@ const Upload = () => {
     setError(null);
 
     try {
-      const formData = new FormData();
-      formData.append("image", fileObject);
+    const formData = new FormData();
+    formData.append("image", fileObject);
 
       const response = await fetch(`${API_BASE_URL}/analyze`, {
         method: "POST",
@@ -55,7 +55,20 @@ const Upload = () => {
         throw new Error(data.error || "Analysis failed. Please try again.");
       }
 
-      setResults(data);
+      const THRESHOLD = 0.55;
+      const processedData = { ...data };
+      if (
+        typeof processedData.confidence === "number" &&
+        processedData.confidence < THRESHOLD
+      ) {
+        processedData.species = "Unknown / Not Invasive";
+        processedData.is_invasive = false;
+        processedData.status = "Not Invasive";
+        processedData.recommendation =
+          "This plant does not match any invasive species in the BioShield database.";
+      }
+
+      setResults(processedData);
     } catch (err) {
       console.error("Analysis error:", err);
       setError(err.message || "Analysis failed. Please try again.");
@@ -147,7 +160,7 @@ const Upload = () => {
               {results.info && (
                 <>
                   {results.info.common_name && (
-                    <div className="result-item">
+              <div className="result-item">
                       <div className="result-label">Common Name:</div>
                       <div className="result-value">{results.info.common_name}</div>
                     </div>
@@ -176,8 +189,8 @@ const Upload = () => {
                             <li key={index}>{method}</li>
                           ))}
                         </ul>
-                      </div>
-                    </div>
+                </div>
+              </div>
                   )}
                 </>
               )}
